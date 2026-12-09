@@ -584,9 +584,17 @@ public partial class LightingPage : UserControl, IPage
     /// </summary>
     public void SetOptimalCameraDistance()
     {
+        // Get the model's bounding box dimensions, scaled to metres
+        var dimensions = DataManager.ModelDimensions * DataManager.UnitScale;
+
+        // Get the aspect ratio of the current resolution
+        var resolution = GetResolution();
+        var aspectRatio = (double)resolution.Width / resolution.Height;
+
         // Set the optimal camera distance
         var optimalCameraDistance = SceneManager.ComputeOptimalCameraDistance(
-            DataManager.ModelMaxDimension * DataManager.UnitScale
+            dimensions,
+            aspectRatio
         );
         CameraDistanceValueSelector.SetSliderBounds(0, optimalCameraDistance * 5, 0.2);
         CameraDistanceValueSelector.SetValue(optimalCameraDistance);

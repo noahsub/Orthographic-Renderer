@@ -9,23 +9,31 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid>
-        <Rectangle Fill="{StaticResource PrimaryBackground}" />
-        <ScrollViewer>
+    <!--  MAIN GRID  -->
+    <Grid RowDefinitions="*,Auto">
+        <!--  BACKGROUND RECTANGLE  -->
+        <Rectangle Fill="{StaticResource PrimaryBackground}" Grid.Row="0" Grid.RowSpan="2" />
+        <!--  SCROLL VIEWER  -->
+        <ScrollViewer Grid.Row="0">
             <StackPanel
                 HorizontalAlignment="Center"
                 MinWidth="700"
+                Margin="0,0,0,20"
+                Spacing="20"
                 VerticalAlignment="Center">
+                <!--  TITLE  -->
                 <Label
                     Content="Select Model"
                     FontSize="30"
                     HorizontalAlignment="Center"
-                    Padding="0,20,0,50" />
+                    Padding="0,20,0,30" />
+                <!--  HEADING  -->
                 <StackPanel Orientation="Horizontal">
                     <Image
                         Height="25"
                         Margin="0,0,10,0"
                         Source="avares://Orthographic Renderer/Assets/Images/green_cube.png"
+                        VerticalAlignment="Center"
                         Width="25" />
                     <StackPanel HorizontalAlignment="Stretch">
                         <Label Content="Model Path" />
@@ -36,20 +44,23 @@
                             FontStyle="Italic" />
                     </StackPanel>
                 </StackPanel>
-                <StackPanel Margin="0,20,0,0">
+                <!--  MODEL SELECTION  -->
+                <StackPanel Spacing="5">
                     <controls:FilePathSelector ToolTip.Tip="Path to the model file for rendering" x:Name="ModelFilePathSelector" />
                     <ComboBox
                         HorizontalAlignment="Stretch"
-                        Margin="0,5,0,0"
+                        IsVisible="False"
                         SelectionChanged="RecentlyOpenedComboBox_OnSelectionChanged"
                         ToolTip.Tip="Recent files"
                         x:Name="RecentlyOpenedComboBox" />
                 </StackPanel>
-                <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
+                <!--  HEADING  -->
+                <StackPanel Orientation="Horizontal">
                     <Image
                         Height="25"
                         Margin="0,0,10,0"
                         Source="avares://Orthographic Renderer/Assets/Images/red_cube.png"
+                        VerticalAlignment="Center"
                         Width="25" />
                     <StackPanel HorizontalAlignment="Stretch">
                         <Label Content="Dimensions" />
@@ -61,19 +72,21 @@
                             x:Name="SizeLabel" />
                     </StackPanel>
                 </StackPanel>
+                <!--  MEASURE BUTTON  -->
                 <Button
                     Click="MeasureButton_OnClick"
                     Content="Measure"
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
-                    Margin="0,20,0,0"
                     ToolTip.Tip="Calculate the dimensions of the model"
                     x:Name="MeasureButton" />
-                <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
+                <!--  HEADING  -->
+                <StackPanel Orientation="Horizontal">
                     <Image
                         Height="25"
                         Margin="0,0,10,0"
                         Source="avares://Orthographic Renderer/Assets/Images/blue_cube.png"
+                        VerticalAlignment="Center"
                         Width="25" />
                     <StackPanel HorizontalAlignment="Stretch">
                         <Label Content="Unit" />
@@ -84,37 +97,34 @@
                             FontStyle="Italic" />
                     </StackPanel>
                 </StackPanel>
-                <StackPanel Margin="0,20,0,0">
-                    <ComboBox
-                        HorizontalAlignment="Stretch"
-                        SelectionChanged="UnitComboBox_OnSelectionChanged"
-                        ToolTip.Tip="Select the unit in which the model was designed"
-                        x:Name="UnitComboBox">
-                        <ComboBoxItem Content="Millimeters" Tag="mm" />
-                        <ComboBoxItem Content="Centimeters" Tag="cm" />
-                        <ComboBoxItem Content="Meters" Tag="m" />
-                        <ComboBoxItem Content="Inches" Tag="in" />
-                        <ComboBoxItem Content="Feet" Tag="ft" />
-                    </ComboBox>
-                </StackPanel>
+                <!--  UNIT SELECTOR  -->
+                <ComboBox
+                    HorizontalAlignment="Stretch"
+                    SelectionChanged="UnitComboBox_OnSelectionChanged"
+                    ToolTip.Tip="Select the unit in which the model was designed"
+                    x:Name="UnitComboBox">
+                    <ComboBoxItem Content="Millimeters" Tag="mm" />
+                    <ComboBoxItem Content="Centimeters" Tag="cm" />
+                    <ComboBoxItem Content="Meters" Tag="m" />
+                    <ComboBoxItem Content="Inches" Tag="in" />
+                    <ComboBoxItem Content="Feet" Tag="ft" />
+                </ComboBox>
+                <!--  NEXT BUTTON  -->
                 <Button
                     Click="NextButton_OnClick"
                     Content="Next"
                     HorizontalAlignment="Center"
-                    Margin="0,20,0,0"
                     x:Name="NextButton" />
             </StackPanel>
         </ScrollViewer>
-        <StackPanel
-            HorizontalAlignment="Left"
-            Margin="20,20,20,20"
-            Orientation="Horizontal"
-            Spacing="20"
-            VerticalAlignment="Bottom">
+        <!--  BOTTOM BAR  -->
+        <Grid Grid.Row="1" Margin="20,0,20,20">
+            <!--  BACK BUTTON  -->
             <Button
                 Click="BackButton_OnClick"
                 Content="Back"
+                HorizontalAlignment="Left"
                 x:Name="BackButton" />
-        </StackPanel>
+        </Grid>
     </Grid>
 </UserControl>

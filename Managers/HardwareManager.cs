@@ -464,11 +464,13 @@ public static class HardwareManager
         var optixDevices = renderDevices["OPTIX"]?.ToObject<List<string>>() ?? [];
         var cudaDevices = renderDevices["CUDA"]?.ToObject<List<string>>() ?? [];
         var cpuDevices = renderDevices["CPU"]?.ToObject<List<string>>() ?? [];
+        var metalDevices = renderDevices["METAL"]?.ToObject<List<string>>() ?? [];
 
         // Set the render devices in the data manager
         DataManager.OptixDevices = optixDevices;
         DataManager.CudaDevices = cudaDevices;
         DataManager.CpuDevices = cpuDevices;
+        DataManager.MetalDevices = metalDevices;
 
         // Create a list of render hardware
         var devices = new List<RenderHardware>();
@@ -489,6 +491,18 @@ public static class HardwareManager
             {
                 cpuDevices.Remove(device);
                 frameworks.Add("CPU CYCLES");
+            }
+
+            devices.Add(new RenderHardware(device, frameworks));
+        }
+
+        foreach (var device in metalDevices)
+        {
+            var frameworks = new List<string> { "METAL" };
+
+            if (DataManager.RenderFramework == "")
+            {
+                DataManager.RenderFramework = "METAL";
             }
 
             devices.Add(new RenderHardware(device, frameworks));

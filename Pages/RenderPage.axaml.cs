@@ -13,6 +13,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -501,6 +502,12 @@ public partial class RenderPage : UserControl, IPage
     public void Initialize()
     {
         InitializeComponent();
+
+        if (!((OperatingSystem.IsWindows() || OperatingSystem.IsLinux()) && RuntimeInformation.OSArchitecture == Architecture.X64))
+        {
+            MainGrid.Children.Remove(StatsBar);
+            MainGrid.RowDefinitions[0].Height = new GridLength(0);
+        }
 
         // Set the numbers of threads to be between 1 and 100 and set the default value to 1.
         ThreadsNumericUpDown.Minimum = 1;

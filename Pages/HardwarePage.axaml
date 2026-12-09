@@ -9,27 +9,33 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!--  MAIN GRID  -->
-    <Grid>
+    <Grid RowDefinitions="*,Auto">
         <!--  BACKGROUND RECTANGLE  -->
-        <Rectangle Fill="{StaticResource PrimaryBackground}" />
+        <Rectangle
+            Fill="{StaticResource PrimaryBackground}"
+            Grid.Row="0"
+            Grid.RowSpan="2" />
         <!--  SCROLL VIEWER  -->
-        <ScrollViewer>
+        <ScrollViewer Grid.Row="0">
             <StackPanel
                 HorizontalAlignment="Center"
                 MinWidth="700"
+                Margin="0,0,0,20"
+                Spacing="20"
                 VerticalAlignment="Center">
                 <!--  TITLE  -->
                 <Label
                     Content="Hardware"
                     FontSize="30"
                     HorizontalAlignment="Center"
-                    Padding="0,20,0,50" />
+                    Padding="0,20,0,30" />
                 <!--  HEADING  -->
                 <StackPanel Orientation="Horizontal">
                     <Image
                         Height="25"
                         Margin="0,0,10,0"
                         Source="avares://Orthographic Renderer/Assets/Images/green_cube.png"
+                        VerticalAlignment="Center"
                         Width="25" />
                     <StackPanel HorizontalAlignment="Stretch">
                         <Label Content="Cycles Devices" />
@@ -42,15 +48,15 @@
                 </StackPanel>
                 <!--  RENDER HARDWARE ITEMS  -->
                 <StackPanel
-                    Margin="0,20,0,0"
                     Spacing="10"
                     x:Name="RenderHardwareStackPanel" />
                 <!--  HEADING  -->
-                <StackPanel Margin="0,20,0,0" Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal">
                     <Image
                         Height="25"
                         Margin="0,0,10,0"
                         Source="avares://Orthographic Renderer/Assets/Images/orange_cube.png"
+                        VerticalAlignment="Center"
                         Width="25" />
                     <StackPanel HorizontalAlignment="Stretch">
                         <Label Content="Cycles Render Framework" />
@@ -69,7 +75,6 @@
                     Height="50"
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
-                    Margin="0,20,0,0"
                     VerticalAlignment="Stretch"
                     VerticalContentAlignment="Center"
                     x:Name="FrameworkLabel" />
@@ -78,26 +83,24 @@
                     Click="NextButton_OnClick"
                     Content="Next"
                     HorizontalAlignment="Center"
-                    Margin="0,20,0,0"
                     x:Name="NextButton" />
             </StackPanel>
         </ScrollViewer>
-        <!--  WARNING LABEL  -->
-        <Label
-            Content="Warning: CPU rendering detected. Rendering performance will be slow."
-            Foreground="Goldenrod"
-            HorizontalAlignment="Center"
-            IsVisible="False"
-            Margin="20,20,20,20"
-            VerticalAlignment="Bottom"
-            x:Name="WarningLabel" />
-        <!--  BACK BUTTON  -->
-        <Button
-            Click="BackButton_OnClick"
-            Content="Back"
-            HorizontalAlignment="Left"
-            Margin="20,20,20,20"
-            VerticalAlignment="Bottom"
-            x:Name="BackButton" />
+        <!--  BOTTOM BAR  -->
+        <Grid Grid.Row="1" Margin="20,0,20,20">
+            <!--  WARNING LABEL  -->
+            <Label
+                Content="Warning: CPU rendering detected. Rendering performance will be slow."
+                Foreground="Goldenrod"
+                HorizontalAlignment="Center"
+                IsVisible="False"
+                x:Name="WarningLabel" />
+            <!--  BACK BUTTON  -->
+            <Button
+                Click="BackButton_OnClick"
+                Content="Back"
+                HorizontalAlignment="Left"
+                x:Name="BackButton" />
+        </Grid>
     </Grid>
 </UserControl>

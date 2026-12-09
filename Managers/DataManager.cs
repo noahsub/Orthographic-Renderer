@@ -96,6 +96,11 @@ public static class DataManager
     public static List<string> CpuDevices { get; set; } = [];
 
     /// <summary>
+    /// The Metal devices available.
+    /// </summary>
+    public static List<string> MetalDevices { get; set; } = [];
+
+    /// <summary>
     /// The render devices available.
     /// </summary>
     public static List<RenderHardware> RenderDevices = [];

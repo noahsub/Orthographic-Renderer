@@ -8,7 +8,10 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IMPORTS
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
@@ -43,13 +46,17 @@ public partial class SystemStatsBar : UserControl
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public SystemStatsBar()
     {
-        InitializeComponent();
+        if ((OperatingSystem.IsWindows() || OperatingSystem.IsLinux()) &&
+            RuntimeInformation.OSArchitecture == Architecture.X64)
+        {
+            InitializeComponent();
 
-        // Wait for RenderHardwareCollected to be true asynchronously
-        Task.Run(SetupMonitor);
+            // Wait for RenderHardwareCollected to be true asynchronously
+            Task.Run(SetupMonitor);
 
-        // Update hardware status asynchronously
-        Task.Run(UpdateMonitor);
+            // Update hardware status asynchronously
+            Task.Run(UpdateMonitor);
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
