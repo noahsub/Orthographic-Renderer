@@ -90,7 +90,7 @@ public partial class App : Application
                 
                 // Get Render Hardware
                 splashScreen.SetLoadingTextUiThread("DETECTING BLENDER COMPATIBLE HARDWARE [Stuck? Only NVIDIA GPUs are supported.]");
-                if (!string.IsNullOrEmpty(DataManager.BlenderPath))
+                if (RequirementsPage.BlenderExistsOnPath())
                 {
                     await Task.Run(HardwareManager.GetRenderHardware);
                 }
@@ -106,7 +106,7 @@ public partial class App : Application
                 {
                     // Create application pages
                     // await NavigationManager.CreatePage(new UpdatePage());
-                    // await NavigationManager.CreatePage(new RequirementsPage());
+                    await NavigationManager.CreatePage(new RequirementsPage());
                     await NavigationManager.CreatePage(new HardwarePage());
                     await NavigationManager.CreatePage(new ModelPage());
                     await NavigationManager.CreatePage(new LightingPage());

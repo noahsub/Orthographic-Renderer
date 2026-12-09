@@ -60,7 +60,14 @@ public partial class MainWindow : Window
         //     NavigationManager.SwitchPage(this, "RequirementsPage");
         // }
         
-        NavigationManager.SwitchPage(this, "HardwarePage");
+        if (RequirementsPage.BlenderExistsOnPath())
+        {
+            NavigationManager.SwitchPage(this, "HardwarePage");
+        }
+        else
+        {
+            NavigationManager.SwitchPage(this, "RequirementsPage");
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
