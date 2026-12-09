@@ -40,6 +40,7 @@ def find_render_devices() -> dict:
     RENDER_DEVICES = {
         "OPTIX": [x for x in devices if str(x.type) == "OPTIX"],
         "CUDA": [x for x in devices if str(x.type) == "CUDA"],
+        "METAL": [x for x in devices if str(x.type) == "METAL"],
         "CPU": [x for x in devices if str(x.type) == "CPU"],
     }
 
