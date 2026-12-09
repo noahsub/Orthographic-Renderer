@@ -92,7 +92,7 @@ public partial class HardwarePage : UserControl, IPage
         InitializeComponent();
 
         // If there are no render devices, get the render hardware
-        if (DataManager.RenderDevices.Count == 0 && RequirementsPage.BlenderExistsOnPath())
+        if (DataManager.RenderDevices.Count == 0 && RequirementsPage.BlenderExists())
         {
             HardwareManager.GetRenderHardware();
         }

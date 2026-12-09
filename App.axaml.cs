@@ -86,11 +86,20 @@ public partial class App : Application
                 await Task.Run(FileManager.CopyUserFiles);
 
                 splashScreen.SetLoadingTextUiThread("CONFIGURING BLENDER PATH");
-                DataManager.BlenderPath = "blender";
+
+                if (System.OperatingSystem.IsMacOS())
+                {
+                    DataManager.BlenderPath = "/Applications/Blender.app/Contents/MacOS/blender";
+                }
+
+                else
+                {
+                    DataManager.BlenderPath = "blender";
+                }
                 
                 // Get Render Hardware
                 splashScreen.SetLoadingTextUiThread("DETECTING BLENDER COMPATIBLE HARDWARE [Stuck? Only NVIDIA GPUs are supported.]");
-                if (RequirementsPage.BlenderExistsOnPath())
+                if (RequirementsPage.BlenderExists())
                 {
                     await Task.Run(HardwareManager.GetRenderHardware);
                 }

@@ -26,7 +26,7 @@ public partial class RequirementsPage : UserControl, IPage
 
     public void OnNavigatedTo()
     {
-        if (BlenderExistsOnPath())
+        if (BlenderExists())
         {
             var mainWindow = (MainWindow)this.VisualRoot!;
             NavigationManager.SwitchPage(mainWindow, "HardwarePage");
@@ -36,19 +36,27 @@ public partial class RequirementsPage : UserControl, IPage
         InstructionsTextBlock.Text = "Please add 'blender' to your system path";
     }
 
-    public static bool BlenderExistsOnPath()
+    public static bool BlenderExists(string blenderPath = "")
     {
-        var path = Environment.GetEnvironmentVariable("PATH");
-        if (path == null)
+        if (!String.IsNullOrEmpty(blenderPath))
         {
-            return false;
+            return File.Exists(blenderPath);
         }
 
-        return path
-            .Split(Path.PathSeparator)
-            .Any(dir =>
-                File.Exists(Path.Combine(dir, "blender")) ||
-                File.Exists(Path.Combine(dir, "blender.exe"))
-            );
+        else
+        {
+            var path = Environment.GetEnvironmentVariable("PATH");
+            if (path == null)
+            {
+                return false;
+            }
+
+            return path
+                .Split(Path.PathSeparator)
+                .Any(dir =>
+                    File.Exists(Path.Combine(dir, "blender")) ||
+                    File.Exists(Path.Combine(dir, "blender.exe"))
+                );
+        }
     }
 }
