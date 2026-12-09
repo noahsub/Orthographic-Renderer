@@ -168,7 +168,7 @@ def set_render_preferences(quality: str) -> Tuple[str, str]:
 
     if quality == "preview":
         # Switch to Eevee render engine
-        bpy.context.scene.render.engine = "BLENDER_EEVEE_NEXT"
+        bpy.context.scene.render.engine = "BLENDER_EEVEE"
 
         bpy.context.scene.render.use_simplify = True
         bpy.context.scene.render.simplify_subdivision = 2
