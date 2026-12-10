@@ -1,0 +1,40 @@
+
+name: macOS Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    # Install the .NET Core workload
+    - name: Install .NET Core
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    # Publish Application
+    - name: Publish Application
+      run: dotnet publish -c Release -r osx-arm64 --self-contained -o ./publish
+
+    # Update version number in installer script
+    - name: Replace version number in installer script
+      run: |
+        VERSION=$(cat VERSION)
+        sed -i '' "s/X\.Y\.Z/$VERSION/g" "./Install/MacOS/build-macos.sh"
+
+    # Run Installer Script
+    - name: Compile Installer Script
+      run: chmod +x "./Install/MacOS/install.sh" && "./Install/MacOS/install.sh"
+
+    # Output
+    - name: Upload Output
+      uses: actions/upload-artifact@v4
+      with:
+        name: orthographic-renderer-macos-build
+        path: ./Install/MacOS/Output/*.dmg
