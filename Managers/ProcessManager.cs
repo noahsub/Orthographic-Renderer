@@ -11,6 +11,7 @@
 
 using System;
 using System.Diagnostics;
+using System.IO;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // NAMESPACE
@@ -113,6 +114,12 @@ public static class ProcessManager
 
         result = result.Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.RemoveEmptyEntries)[0];
         result = result.Trim();
+
+        if (OperatingSystem.IsMacOS() && !string.IsNullOrEmpty(result))
+        {
+            result = Path.Combine(result, "Contents", "MacOS", "Blender");
+        }
+        
         return result;
     }
 }
