@@ -26,11 +26,11 @@ jobs:
     - name: Replace version number in installer script
       run: |
         VERSION=$(cat VERSION)
-        sed -i '' "s/X\.Y\.Z/$VERSION/g" "./Install/MacOS/build-macos.sh"
+        sed -i '' "s/X\.Y\.Z/$VERSION/g" "./Install/MacOS/installer.sh"
 
     # Run Installer Script
     - name: Compile Installer Script
-      run: chmod +x "./Install/MacOS/install.sh" && "./Install/MacOS/install.sh"
+      run: chmod +x "./Install/MacOS/installer.sh" && "./Install/MacOS/installer.sh"
 
     # Output
     - name: Upload Output
