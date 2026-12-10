@@ -9,15 +9,17 @@
 // IMPORTS
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+using System;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
-using LibreHardwareMonitor.Software;
 using Orthographic.Renderer.Managers;
 using Orthographic.Renderer.Pages;
+using OperatingSystem = LibreHardwareMonitor.Software.OperatingSystem;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // NAMESPACE
@@ -69,38 +71,32 @@ public partial class App : Application
 
             Task.Run(async () =>
             {
-                // Perform hardware setup and collection asynchronously
-                splashScreen.SetLoadingTextUiThread("DETECTING COMPUTER HARDWARE");
-                await Task.Run(HardwareManager.SetupComputer);
+                if (HardwareManager.IsSensorSupportedEnv())
+                {
+                    // Perform hardware setup and collection asynchronously
+                    splashScreen.SetLoadingTextUiThread("DETECTING COMPUTER HARDWARE");
+                    await Task.Run(HardwareManager.SetupComputer);
 
-                splashScreen.SetLoadingTextUiThread("GATHERING HARDWARE COMPONENTS AND SENSORS");
-                await Task.Run(HardwareManager.CollectHardwareToMonitor);
+                    splashScreen.SetLoadingTextUiThread("GATHERING HARDWARE COMPONENTS AND SENSORS");
+                    await Task.Run(HardwareManager.CollectHardwareToMonitor);
+                }
 
                 // Copy user files asynchronously
                 splashScreen.SetLoadingTextUiThread("COPYING USER FILES");
                 await Task.Run(FileManager.CopyUserFiles);
 
                 splashScreen.SetLoadingTextUiThread("CONFIGURING BLENDER PATH");
-                if (OperatingSystem.IsWindows8OrGreater)
-                {
-                    DataManager.BlenderPath = "Blender/Windows/blender.exe";
-                }
-
-                if (OperatingSystem.IsUnix)
-                {
-                    DataManager.BlenderPath = "Blender/Linux/blender";
-                }
-
-                // Get Render Hardware
-                splashScreen.SetLoadingTextUiThread("DETECTING BLENDER COMPATIBLE HARDWARE [Stuck? Only NVIDIA GPUs are supported.]");
+                DataManager.BlenderPath = ProcessManager.GetBlenderPath();
                 if (!string.IsNullOrEmpty(DataManager.BlenderPath))
                 {
+                    // Get Render Hardware
+                    splashScreen.SetLoadingTextUiThread("DETECTING BLENDER COMPATIBLE HARDWARE");
                     await Task.Run(HardwareManager.GetRenderHardware);
                 }
 
                 // Check for updates asynchronously
-                splashScreen.SetLoadingTextUiThread("CHECKING FOR UPDATES");
-                DataManager.LatestVersion = await WebManager.GetLatestVersion();
+                // splashScreen.SetLoadingTextUiThread("CHECKING FOR UPDATES");
+                // DataManager.LatestVersion = await WebManager.GetLatestVersion();
 
                 splashScreen.SetLoadingTextUiThread("CREATING USER INTERFACE");
 
@@ -108,7 +104,7 @@ public partial class App : Application
                 Dispatcher.UIThread.Post(async () =>
                 {
                     // Create application pages
-                    await NavigationManager.CreatePage(new UpdatePage());
+                    // await NavigationManager.CreatePage(new UpdatePage());
                     await NavigationManager.CreatePage(new RequirementsPage());
                     await NavigationManager.CreatePage(new HardwarePage());
                     await NavigationManager.CreatePage(new ModelPage());

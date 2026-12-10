@@ -173,6 +173,8 @@ public partial class ModelPage : UserControl, IPage
             RecentlyOpenedComboBox.Items.Add(model);
         }
 
+        RecentlyOpenedComboBox.IsVisible = recentModels.Count > 0;
+
         // Set the default unit
         UnitComboBox.SelectedIndex = 0;
     }

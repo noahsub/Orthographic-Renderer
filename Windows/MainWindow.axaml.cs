@@ -44,19 +44,28 @@ public partial class MainWindow : Window
         WindowManager.AddWindow(this);
 
         // If an update is available, show the update page
-        if (
-            new Version(DataManager.LatestVersion).CompareTo(
-                new Version(DataManager.CurrentVersion)
-            ) > 0
-        )
+        // if (
+        //     new Version(DataManager.LatestVersion).CompareTo(
+        //         new Version(DataManager.CurrentVersion)
+        //     ) > 0
+        // )
+        // {
+        //     NavigationManager.SwitchPage(this, "UpdatePage");
+        // }
+        // // Otherwise, show the requirements page
+        // else
+        // {
+        //     // Switch to the RequirementsPage
+        //     // var mainWindow = (MainWindow)this.VisualRoot!;
+        //     NavigationManager.SwitchPage(this, "RequirementsPage");
+        // }
+        
+        if (!string.IsNullOrEmpty(DataManager.BlenderPath))
         {
-            NavigationManager.SwitchPage(this, "UpdatePage");
+            NavigationManager.SwitchPage(this, "HardwarePage");
         }
-        // Otherwise, show the requirements page
         else
         {
-            // Switch to the RequirementsPage
-            // var mainWindow = (MainWindow)this.VisualRoot!;
             NavigationManager.SwitchPage(this, "RequirementsPage");
         }
     }

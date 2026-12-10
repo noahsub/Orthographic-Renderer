@@ -9,7 +9,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!--  MAIN GRID  -->
-    <Grid RowDefinitions="150,*,75">
+    <Grid RowDefinitions="150,*,75" x:Name="MainGrid">
         <Rectangle
             Fill="{StaticResource SecondaryBackground}"
             Grid.Row="0"
@@ -17,7 +17,7 @@
             Opacity="{StaticResource GlobalOpacity}" />
         <Rectangle Fill="{StaticResource PrimaryBackground}" Grid.Row="0" />
         <Rectangle Fill="{StaticResource PrimaryBackground}" Grid.Row="2" />
-        <controls:SystemStatsBar Grid.Row="0" />
+        <controls:SystemStatsBar Grid.Row="0" x:Name="StatsBar" />
         <!--  CONTENT GRID  -->
         <Grid ColumnDefinitions="2*, 1*" Grid.Row="1">
             <!--  QUEUE GRID  -->

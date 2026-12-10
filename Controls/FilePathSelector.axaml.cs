@@ -195,7 +195,7 @@ public partial class FilePathSelector : UserControl, IPathSelector
             var fileNameWithoutExtension = Path.GetFileNameWithoutExtension(path).ToLower();
             if (fileNameWithoutExtension == "blender")
             {
-                if (!FileManager.VerifyBlenderPath(path))
+                if (string.IsNullOrEmpty(DataManager.BlenderPath))
                 {
                     MarkInvalid();
                     return false;

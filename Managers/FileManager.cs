@@ -262,29 +262,6 @@ namespace Orthographic.Renderer.Managers
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Verifies if a blender path is valid.
-        /// </summary>
-        /// <param name="path"></param>
-        /// <returns></returns>
-        public static bool VerifyBlenderPath(string path)
-        {
-            // Check if the path is the bundled blender windows executable
-            if (OperatingSystem.IsWindows8OrGreater && path == "/Blender/Windows/blender.exe")
-            {
-                return true;
-            }
-
-            // Check if the path is the bundled blender Linux executable
-            if (OperatingSystem.IsUnix && path == "/Blender/Linux/blender")
-            {
-                return true;
-            }
-
-            // Check if the custom path is valid
-            return VerifyProgramPath("blender", path);
-        }
-
-        /// <summary>
         /// Checks if the path to the 3D model is valid.
         /// </summary>
         /// <param name="path">The path to verify.</param>

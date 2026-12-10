@@ -13,6 +13,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -289,6 +290,12 @@ public partial class RenderPage : UserControl, IPage
 
         // Show the RenderComplete window.
         renderComplete.Show();
+
+        // Minimize the window
+        Dispatcher.UIThread.Post(
+            () => renderComplete.WindowState = WindowState.Minimized,
+            DispatcherPriority.Loaded
+        );
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -501,6 +508,13 @@ public partial class RenderPage : UserControl, IPage
     public void Initialize()
     {
         InitializeComponent();
+
+        // Remove the system stats bar if the application is not running in a supported environment.
+        if (!HardwareManager.IsSensorSupportedEnv())
+        {
+            MainGrid.Children.Remove(StatsBar);
+            MainGrid.RowDefinitions[0].Height = new GridLength(0);
+        }
 
         // Set the numbers of threads to be between 1 and 100 and set the default value to 1.
         ThreadsNumericUpDown.Minimum = 1;

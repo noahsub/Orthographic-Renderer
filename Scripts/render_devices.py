@@ -40,6 +40,7 @@ def find_render_devices() -> dict:
     RENDER_DEVICES = {
         "OPTIX": [x for x in devices if str(x.type) == "OPTIX"],
         "CUDA": [x for x in devices if str(x.type) == "CUDA"],
+        "METAL": [x for x in devices if str(x.type) == "METAL"],
         "CPU": [x for x in devices if str(x.type) == "CPU"],
     }
 
@@ -98,12 +99,12 @@ def set_render_device():
     # Otherwise, use the CPU
     elif len(cpu_devices) != 0:
         # Set the render engine to Eevee and the device to CPU
-        bpy.context.scene.render.engine = "BLENDER_EEVEE_NEXT"
+        bpy.context.scene.render.engine = "BLENDER_EEVEE"
         # Use the CPU devices
         for cpu in cpu_devices:
             cpu.use = True
         # Return the render engine and device
-        return "BLENDER_EEVEE_NEXT", "CPU"
+        return "BLENDER_EEVEE", "CPU"
 
 
 def print_found_render_devices():

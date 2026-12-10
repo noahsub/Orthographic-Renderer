@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Numerics;
 using Orthographic.Renderer.Controls;
 using Orthographic.Renderer.Entities;
 
@@ -182,15 +183,41 @@ public static class SceneManager
     }
 
     /// <summary>
-    /// Computes the optimal camera distance based on the size of the model.
+    /// The sensor width of Blender's default camera, in millimetres.
     /// </summary>
-    /// <param name="size"></param>
-    /// <returns></returns>
-    public static double ComputeOptimalCameraDistance(float size)
+    private const double SensorWidth = 36.0;
+
+    /// <summary>
+    /// The lens focal length of Blender's default camera, in millimetres.
+    /// </summary>
+    private const double LensLength = 50.0;
+
+    /// <summary>
+    /// Computes the camera distance needed to capture the entire model with a margin of padding.
+    /// </summary>
+    /// <param name="dimensions">The bounding box dimensions of the model, in metres.</param>
+    /// <param name="aspectRatio">The width-to-height aspect ratio of the render.</param>
+    /// <param name="padding">A margin applied to the computed distance (e.g. 1.15 for 15% padding).</param>
+    /// <returns>The camera distance in metres.</returns>
+    public static double ComputeOptimalCameraDistance(Vector3 dimensions, double aspectRatio, double padding = 1.15)
     {
-        // Assuming size is in meters
-        // The formula for the optimal camera based on testing
-        return 3.2079307352327824 * Math.Pow(size, 1.0950872359751485) + 0.10375328078135429;
+        // The min sphere radius that captures the model
+        var radius = 0.5 * Math.Sqrt(dimensions.X * dimensions.X + dimensions.Y * dimensions.Y + dimensions.Z * dimensions.Z);
+
+        // Catch invalid model
+        if (radius <= 0 || double.IsNaN(radius) || aspectRatio <= 0)
+        {
+            return 1.0;
+        }
+
+        // Adjust sensor width
+        var adjustedSensorWidth = SensorWidth * Math.Min(1.0, aspectRatio);
+
+        // Calculate half of the camera's FOV
+        var halfFieldOfView = Math.Atan(adjustedSensorWidth / (2.0 * LensLength));
+
+        // Calculate final distance
+        return padding * radius / Math.Sin(halfFieldOfView);
     }
 
     /// <summary>
