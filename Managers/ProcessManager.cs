@@ -8,6 +8,8 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IMPORTS
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+using System;
 using System.Diagnostics;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -87,5 +89,30 @@ public static class ProcessManager
 
         // Return true if the exit code is 0
         return process.ExitCode == 0;
+    }
+
+    public static string GetBlenderPath()
+    {
+        string result = "";
+        
+        if (OperatingSystem.IsWindows())
+        {
+            result = ProcessManager.RunProcess("where", "blender.exe");
+        }
+        
+        else if (OperatingSystem.IsLinux())
+        {
+            result = ProcessManager.RunProcess("which", "blender");
+        }
+
+        else if (OperatingSystem.IsMacOS())
+        {
+            result = ProcessManager.RunProcess("/usr/bin/mdfind",
+                "\"kMDItemKind == 'Application' && kMDItemDisplayName == 'Blender'\"");
+        }
+
+        result = result.Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.RemoveEmptyEntries)[0];
+        result = result.Trim();
+        return result;
     }
 }

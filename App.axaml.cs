@@ -9,6 +9,7 @@
 // IMPORTS
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -16,9 +17,9 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
-using LibreHardwareMonitor.Software;
 using Orthographic.Renderer.Managers;
 using Orthographic.Renderer.Pages;
+using OperatingSystem = LibreHardwareMonitor.Software.OperatingSystem;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // NAMESPACE
@@ -70,8 +71,7 @@ public partial class App : Application
 
             Task.Run(async () =>
             {
-                if ((System.OperatingSystem.IsWindows() || System.OperatingSystem.IsLinux()) &&
-                    RuntimeInformation.OSArchitecture == Architecture.X64)
+                if (HardwareManager.IsSensorSupportedEnv())
                 {
                     // Perform hardware setup and collection asynchronously
                     splashScreen.SetLoadingTextUiThread("DETECTING COMPUTER HARDWARE");
@@ -86,21 +86,11 @@ public partial class App : Application
                 await Task.Run(FileManager.CopyUserFiles);
 
                 splashScreen.SetLoadingTextUiThread("CONFIGURING BLENDER PATH");
-
-                if (System.OperatingSystem.IsMacOS())
+                DataManager.BlenderPath = ProcessManager.GetBlenderPath();
+                if (!string.IsNullOrEmpty(DataManager.BlenderPath))
                 {
-                    DataManager.BlenderPath = "/Applications/Blender.app/Contents/MacOS/blender";
-                }
-
-                else
-                {
-                    DataManager.BlenderPath = "blender";
-                }
-                
-                // Get Render Hardware
-                splashScreen.SetLoadingTextUiThread("DETECTING BLENDER COMPATIBLE HARDWARE [Stuck? Only NVIDIA GPUs are supported.]");
-                if (RequirementsPage.BlenderExists())
-                {
+                    // Get Render Hardware
+                    splashScreen.SetLoadingTextUiThread("DETECTING BLENDER COMPATIBLE HARDWARE");
                     await Task.Run(HardwareManager.GetRenderHardware);
                 }
 

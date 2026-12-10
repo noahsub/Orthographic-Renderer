@@ -26,37 +26,13 @@ public partial class RequirementsPage : UserControl, IPage
 
     public void OnNavigatedTo()
     {
-        if (BlenderExists())
+        if (!string.IsNullOrEmpty(DataManager.BlenderPath))
         {
             var mainWindow = (MainWindow)this.VisualRoot!;
             NavigationManager.SwitchPage(mainWindow, "HardwarePage");
             return;
         }
 
-        InstructionsTextBlock.Text = "Please add 'blender' to your system path";
-    }
-
-    public static bool BlenderExists(string blenderPath = "")
-    {
-        if (!String.IsNullOrEmpty(blenderPath))
-        {
-            return File.Exists(blenderPath);
-        }
-
-        else
-        {
-            var path = Environment.GetEnvironmentVariable("PATH");
-            if (path == null)
-            {
-                return false;
-            }
-
-            return path
-                .Split(Path.PathSeparator)
-                .Any(dir =>
-                    File.Exists(Path.Combine(dir, "blender")) ||
-                    File.Exists(Path.Combine(dir, "blender.exe"))
-                );
-        }
+        InstructionsTextBlock.Text = "Blender must be installed. If it is already installed please add it to your system path.";
     }
 }

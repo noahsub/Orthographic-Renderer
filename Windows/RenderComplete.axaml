@@ -10,7 +10,7 @@
     TransparencyLevelHint="AcrylicBlur"
     Width="400"
     WindowStartupLocation="CenterOwner"
-    WindowState="Minimized"
+    WindowState="Normal"
     d:DesignHeight="400"
     d:DesignWidth="400"
     mc:Ignorable="d"

@@ -290,6 +290,12 @@ public partial class RenderPage : UserControl, IPage
 
         // Show the RenderComplete window.
         renderComplete.Show();
+
+        // Minimize the window
+        Dispatcher.UIThread.Post(
+            () => renderComplete.WindowState = WindowState.Minimized,
+            DispatcherPriority.Loaded
+        );
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -503,7 +509,8 @@ public partial class RenderPage : UserControl, IPage
     {
         InitializeComponent();
 
-        if (!((OperatingSystem.IsWindows() || OperatingSystem.IsLinux()) && RuntimeInformation.OSArchitecture == Architecture.X64))
+        // Remove the system stats bar if the application is not running in a supported environment.
+        if (!HardwareManager.IsSensorSupportedEnv())
         {
             MainGrid.Children.Remove(StatsBar);
             MainGrid.RowDefinitions[0].Height = new GridLength(0);

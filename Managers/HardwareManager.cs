@@ -11,6 +11,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 using LibreHardwareMonitor.Hardware;
 using LibreHardwareMonitor.Hardware.Cpu;
 using Newtonsoft.Json.Linq;
@@ -634,5 +635,15 @@ public static class HardwareManager
             SensorType.Throughput => "KB/s",
             _ => "NA",
         };
+    }
+    
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // ENVIRONMENT
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    public static bool IsSensorSupportedEnv()
+    {
+        return (OperatingSystem.IsWindows() || OperatingSystem.IsLinux()) &&
+               RuntimeInformation.OSArchitecture == Architecture.X64;
     }
 }

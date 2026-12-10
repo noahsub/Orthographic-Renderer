@@ -46,8 +46,7 @@ public partial class SystemStatsBar : UserControl
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public SystemStatsBar()
     {
-        if ((OperatingSystem.IsWindows() || OperatingSystem.IsLinux()) &&
-            RuntimeInformation.OSArchitecture == Architecture.X64)
+        if (HardwareManager.IsSensorSupportedEnv())
         {
             InitializeComponent();
 
