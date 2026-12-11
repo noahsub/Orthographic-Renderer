@@ -7,16 +7,19 @@ APP_VERSION="X.Y.Z"
 APP_EXECUTABLE="Orthographic Renderer"
 APP_BUNDLE="$APP_NAME.app"
 
+# Project directories
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 PUBLISH_DIR="./publish"
 OUTPUT_DIR="./Install/MacOS/Output"
 APP_DIR="$OUTPUT_DIR/$APP_BUNDLE"
-
-# Create directories
 mkdir -p "$APP_DIR/Contents/MacOS"
 mkdir -p "$APP_DIR/Contents/Resources"
 
 # Move application files
 cp -R "$PUBLISH_DIR/." "$APP_DIR/Contents/MacOS/"
+
+# Move icons to resources
+cp "$ROOT_DIR/Assets/Icons/green_cube.icns" "$APP_DIR/Contents/Resources/"
 
 # Create application info
 cat > "$APP_DIR/Contents/Info.plist" <<EOF
@@ -35,6 +38,8 @@ cat > "$APP_DIR/Contents/Info.plist" <<EOF
     <string>$APP_VERSION</string>
     <key>CFBundleExecutable</key>
     <string>$APP_EXECUTABLE</string>
+    <key>CFBundleIconFile</key>
+    <string>green_cube</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>LSMinimumSystemVersion</key>
