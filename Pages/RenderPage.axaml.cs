@@ -276,6 +276,22 @@ public partial class RenderPage : UserControl, IPage
     /// <param name="timeEnded">The time the render ended.</param>
     private void DisplayRenderStats(DateTime timeStarted, DateTime timeEnded)
     {
+        if (OperatingSystem.IsMacOS())
+        {
+            Dispatcher.UIThread.Post(() => CreateRenderCompleteWindow(timeStarted, timeEnded));
+            return;
+        }
+
+        CreateRenderCompleteWindow(timeStarted, timeEnded);
+    }
+
+    /// <summary>
+    /// Creates the Render Complete window and displays it.
+    /// </summary>
+    /// <param name="timeStarted">The time the render started.</param>
+    /// <param name="timeEnded">The time the render ended.</param>
+    private void CreateRenderCompleteWindow(DateTime timeStarted, DateTime timeEnded)
+    {
         // Create a new RenderComplete window.
         var renderComplete = new RenderComplete();
 

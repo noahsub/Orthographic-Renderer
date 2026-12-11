@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Orthographic.Renderer.Managers;
@@ -51,7 +52,7 @@ public partial class SplashScreen : Window
 
         var random = new Random();
         var image = images[random.Next(images.Count)];
-        LoadingImage.Source = new Bitmap(image);
+        LoadingImage.Source = new Bitmap(System.IO.Path.Combine(AppContext.BaseDirectory, image));
         // Set the version
         VersionLabel.Content = $"v{DataManager.CurrentVersion}";
         // Add the window to the list of open windows

@@ -185,7 +185,7 @@ namespace Orthographic.Renderer.Managers
             }
 
             // foreach file in the data directory, if it doesn't exist in the user directory or the user directory file is older, copy it
-            var dataFiles = Directory.GetFiles("Data");
+            var dataFiles = Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "Data"));
             foreach (var file in dataFiles)
             {
                 var fileName = Path.GetFileName(file);

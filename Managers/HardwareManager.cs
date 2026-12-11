@@ -11,6 +11,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.InteropServices;
 using LibreHardwareMonitor.Hardware;
 using LibreHardwareMonitor.Hardware.Cpu;
@@ -449,9 +450,10 @@ public static class HardwareManager
     public static void GetRenderHardware()
     {
         // The output of the Blender command to get the render devices
+        var scriptPath = Path.Combine(AppContext.BaseDirectory, "Scripts", "render_devices.py");
         var output = ProcessManager.RunProcess(
             DataManager.BlenderPath,
-            $"-b --python Scripts/render_devices.py"
+            $"-b --python \"{scriptPath}\""
         );
         // Clean up the output to get the JSON data
         var jsonStartIndex = output.IndexOf('{');

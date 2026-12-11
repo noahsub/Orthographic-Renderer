@@ -10,6 +10,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 using System;
+using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
@@ -49,7 +50,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _backNode = new OrientationNode(
         name: "back",
-        icon: "Assets/Images/RenderAngles/back.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/back.png")
     );
 
     /// <summary>
@@ -57,7 +58,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _backBottomNode = new OrientationNode(
         name: "back-bottom",
-        icon: "Assets/Images/RenderAngles/back-bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/back-bottom.png")
     );
 
     /// <summary>
@@ -65,7 +66,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _backLeftNode = new OrientationNode(
         name: "back-left",
-        icon: "Assets/Images/RenderAngles/back-left.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/back-left.png")
     );
 
     /// <summary>
@@ -73,7 +74,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _backLeftBottomNode = new OrientationNode(
         name: "back-left-bottom",
-        icon: "Assets/Images/RenderAngles/back-left-bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/back-left-bottom.png")
     );
 
     /// <summary>
@@ -81,12 +82,12 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _bottomNode = new OrientationNode(
         name: "bottom",
-        icon: "Assets/Images/RenderAngles/bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/bottom.png")
     );
 
     private readonly OrientationNode _frontNode = new OrientationNode(
         name: "front",
-        icon: "Assets/Images/RenderAngles/front.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/front.png")
     );
 
     /// <summary>
@@ -94,7 +95,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _frontBottomNode = new OrientationNode(
         name: "front-bottom",
-        icon: "Assets/Images/RenderAngles/front-bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/front-bottom.png")
     );
 
     /// <summary>
@@ -102,7 +103,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _frontRightNode = new OrientationNode(
         name: "front-right",
-        icon: "Assets/Images/RenderAngles/front-right.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/front-right.png")
     );
 
     /// <summary>
@@ -110,7 +111,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _frontRightBottomNode = new OrientationNode(
         name: "front-right-bottom",
-        icon: "Assets/Images/RenderAngles/front-right-bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/front-right-bottom.png")
     );
 
     /// <summary>
@@ -118,7 +119,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _leftNode = new OrientationNode(
         name: "left",
-        icon: "Assets/Images/RenderAngles/left.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/left.png")
     );
 
     /// <summary>
@@ -126,7 +127,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _leftBottomNode = new OrientationNode(
         name: "left-bottom",
-        icon: "Assets/Images/RenderAngles/left-bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/left-bottom.png")
     );
 
     /// <summary>
@@ -134,7 +135,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _leftFrontNode = new OrientationNode(
         name: "left-front",
-        icon: "Assets/Images/RenderAngles/left-front.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/left-front.png")
     );
 
     /// <summary>
@@ -142,7 +143,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _leftFrontBottomNode = new OrientationNode(
         name: "left-front-bottom",
-        icon: "Assets/Images/RenderAngles/left-front-bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/left-front-bottom.png")
     );
 
     /// <summary>
@@ -150,7 +151,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _rightNode = new OrientationNode(
         name: "right",
-        icon: "Assets/Images/RenderAngles/right.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/right.png")
     );
 
     /// <summary>
@@ -158,7 +159,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _rightBackNode = new OrientationNode(
         name: "right-back",
-        icon: "Assets/Images/RenderAngles/right-back.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/right-back.png")
     );
 
     /// <summary>
@@ -166,7 +167,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _rightBackBottomNode = new OrientationNode(
         name: "right-back-bottom",
-        icon: "Assets/Images/RenderAngles/right-back-bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/right-back-bottom.png")
     );
 
     /// <summary>
@@ -174,7 +175,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _rightBottomNode = new OrientationNode(
         name: "right-bottom",
-        icon: "Assets/Images/RenderAngles/right-bottom.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/right-bottom.png")
     );
 
     /// <summary>
@@ -182,7 +183,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topNode = new OrientationNode(
         name: "top",
-        icon: "Assets/Images/RenderAngles/top.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top.png")
     );
 
     /// <summary>
@@ -190,7 +191,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topBackNode = new OrientationNode(
         name: "top-back",
-        icon: "Assets/Images/RenderAngles/top-back.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top-back.png")
     );
 
     /// <summary>
@@ -198,7 +199,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topBackLeftNode = new OrientationNode(
         name: "top-back-left",
-        icon: "Assets/Images/RenderAngles/top-back-left.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top-back-left.png")
     );
 
     /// <summary>
@@ -206,7 +207,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topFrontNode = new OrientationNode(
         name: "top-front",
-        icon: "Assets/Images/RenderAngles/top-front.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top-front.png")
     );
 
     /// <summary>
@@ -214,7 +215,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topFrontRightNode = new OrientationNode(
         name: "top-front-right",
-        icon: "Assets/Images/RenderAngles/top-front-right.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top-front-right.png")
     );
 
     /// <summary>
@@ -222,7 +223,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topLeftNode = new OrientationNode(
         name: "top-left",
-        icon: "Assets/Images/RenderAngles/top-left.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top-left.png")
     );
 
     /// <summary>
@@ -230,7 +231,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topLeftFrontNode = new OrientationNode(
         name: "top-left-front",
-        icon: "Assets/Images/RenderAngles/top-left-front.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top-left-front.png")
     );
 
     /// <summary>
@@ -238,7 +239,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topRightNode = new OrientationNode(
         name: "top-right",
-        icon: "Assets/Images/RenderAngles/top-right.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top-right.png")
     );
 
     /// <summary>
@@ -246,7 +247,7 @@ public partial class OrientationSelector : UserControl
     /// </summary>
     private readonly OrientationNode _topRightBackNode = new OrientationNode(
         name: "top-right-back",
-        icon: "Assets/Images/RenderAngles/top-right-back.png"
+        icon: Path.Combine(AppContext.BaseDirectory, "Assets/Images/RenderAngles/top-right-back.png")
     );
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
