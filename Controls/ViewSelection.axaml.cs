@@ -8,6 +8,9 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IMPORTS
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+using System;
+using System.IO;
 using Avalonia.Controls;
 using Avalonia.Media.Imaging;
 using Orthographic.Renderer.Managers;
@@ -83,7 +86,7 @@ public partial class ViewSelection : UserControl
     /// <param name="imagePath">The path to the image</param>
     public void SetImage(string imagePath)
     {
-        ViewImage.Source = new Bitmap($"Assets/Images/RenderAngles/{imagePath}.png");
+        ViewImage.Source = new Bitmap(Path.Combine(AppContext.BaseDirectory, $"Assets/Images/RenderAngles/{imagePath}.png"));
     }
 
     /// <summary>

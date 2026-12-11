@@ -55,7 +55,8 @@ public static class RenderManager
         // Get the JSON representation of the render options
         var jsonRenderOptions = renderOptions.GetJsonRepresentation().Replace("\"", "\\\"");
         // Get the path to the render script
-        var scriptPath = FileManager.GetAbsolutePath("Scripts/render.py");
+        // var scriptPath = FileManager.GetAbsolutePath("Scripts/render.py");
+        var scriptPath = Path.Combine(AppContext.BaseDirectory, "Scripts", "render.py");
 
         // Try to run the process
         try
