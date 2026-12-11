@@ -9,6 +9,8 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // IMPORTS
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -47,7 +49,7 @@ public static class DataManager
     /// <summary>
     /// The current version of the application.
     /// </summary>
-    public static string CurrentVersion { get; set; } = File.ReadAllText("VERSION");
+    public static string CurrentVersion { get; set; } = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "VERSION"));
 
     /// <summary>
     /// The latest version of the application.
